@@ -1,0 +1,14 @@
+name: Issues Event
+
+on:
+  issues:
+    types: [opened]
+
+jobs:
+  show-github-context:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Show GitHub context
+        env:
+          GITHUB_CONTEXT: ${{ toJson(github) }}
+        run: echo "$GITHUB_CONTEXT"
